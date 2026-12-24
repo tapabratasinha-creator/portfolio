@@ -12,8 +12,9 @@ type FormState = 'idle' | 'sending' | 'success' | 'error'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', botcheck: '' })
   const [status, setStatus] = useState<FormState>('idle')
+  const [lastSentAt, setLastSentAt] = useState<number>(0)
 
   const copyEmail = () => {
     navigator.clipboard.writeText('tapabratasinha20@gmail.com')
@@ -23,7 +24,24 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.name || !form.email || !form.message) return
+    if (form.botcheck) return
+
+    const name = form.name.trim()
+    const email = form.email.trim()
+    const message = form.message.trim()
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+
+    if (!name || !emailValid || !message) {
+      setStatus('error')
+      return
+    }
+
+    const now = Date.now()
+    if (now - lastSentAt < 15000) {
+      setStatus('error')
+      return
+    }
+
     setStatus('sending')
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -34,16 +52,18 @@ export default function Contact() {
         },
         body: JSON.stringify({
           access_key: '20a155eb-0e02-4a68-bd9d-3b5b09e70d2f',
-          subject: `New Portfolio Message from ${form.name}`,
-          name: form.name,
-          email: form.email,
-          message: form.message,
+          subject: `New Portfolio Message from ${name}`,
+          name,
+          email,
+          message,
+          botcheck: false,
         }),
       })
       const data = await response.json()
       if (data.success) {
+        setLastSentAt(Date.now())
         setStatus('success')
-        setForm({ name: '', email: '', message: '' })
+        setForm({ name: '', email: '', message: '', botcheck: '' })
       } else {
         setStatus('error')
       }
@@ -173,6 +193,16 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={form.botcheck}
+                  onChange={e => setForm({ ...form, botcheck: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+                />
                 {(['name', 'email'] as const).map(field => (
                   <div key={field}>
                     <label style={{ fontFamily: 'JetBrains Mono', fontSize: '0.68rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
@@ -183,6 +213,7 @@ export default function Contact() {
                       value={form[field]}
                       onChange={e => setForm({ ...form, [field]: e.target.value })}
                       required
+                      maxLength={field === 'email' ? 150 : 100}
                       placeholder={field === 'name' ? 'Your name' : 'your@email.com'}
                       style={{
                         width: '100%',
@@ -209,6 +240,7 @@ export default function Contact() {
                     value={form.message}
                     onChange={e => setForm({ ...form, message: e.target.value })}
                     required
+                    maxLength={2000}
                     rows={4}
                     placeholder="What's on your mind?"
                     style={{
