@@ -20,20 +20,20 @@ export const projects: Project[] = [
   {
     id: 'concord',
     title: 'CONCORD',
-    tagline: 'Bridging the gap between Confluence requirements and Jira development work',
+    tagline: 'Bridging the gap between requirements and development',
     description:
-      'Built for Atlassian Codegeist 2026, CONCORD tackles a common engineering problem: the gap between what teams document as requirements and what actually gets tracked as development work. It connects Confluence specifications with Jira issues to identify conflicting requirements, missing task coverage, and potential specification drift.',
+      'Built for Atlassian Codegeist 2026, CONCORD tackles a common engineering problem: the gap between what teams write down as requirements and what actually gets tracked as development work. It connects Confluence specifications with Jira issues to spot conflicts, missing coverage, and drift early.',
     problem:
-      'Teams frequently fall out of sync between what is documented in Confluence specifications and what actually gets tracked in Jira issues. Relying on manual cross-checking makes it easy to miss conflicting numeric constraints, overlooked requirements, and silent specification drift before release.',
+      'Teams often lose alignment between their Confluence specifications and their Jira tasks. When people have to cross-check everything by hand, conflicting details, overlooked requirements, and quiet changes slip through before release.',
     solution:
-      'Built for Atlassian Codegeist 2026, CONCORD connects Confluence specifications with Jira issues to surface evidence-backed findings on contradictions, missing task coverage, and potential specification drift. The goal is to help developers catch inconsistencies earlier, reduce overlooked requirements, and build with greater confidence that their work aligns with the original specifications.',
+      'Built for Atlassian Codegeist 2026, CONCORD connects Confluence pages with Jira issues to surface clear, evidence-backed findings. It highlights where documentation and development work disagree or fall behind, helping teams fix gaps before they become costly bugs.',
     contribution:
-      'Designed and built the read-only Atlassian Forge application end-to-end: a Confluence macro, Jira global and project pages, a Rovo-powered Auditor agent (`CONCORD Auditor`), an Atlassian MCP integration exposing `analyze-spec-drift`, a deterministic detection engine with unit normalization and inequality comparison, and an 8-workspace UI built with `@forge/react`.',
+      'Designed and built the complete read-only Atlassian Forge app: a Confluence macro, Jira pages, a Rovo-powered Auditor assistant, an Atlassian MCP integration, a rule-based checker that compares requirements against task details, and a clean multi-view interface for reviewing findings and release readiness.',
     tech: ['Atlassian Forge', 'Node.js', 'React', 'Confluence API', 'Jira API', 'Rovo Agent', 'Atlassian MCP'],
     challenges:
-      'Making drift detection explainable and trustworthy without hallucinated findings required building a deterministic rule-based engine rather than relying on opaque LLM guesses. Handling numeric constraints across different units, discrete inequality bounds, API cursor/token pagination, and transient rate limits (`429`/`5xx`) with bounded retries were key engineering challenges.',
+      'The biggest challenge was keeping every finding trustworthy and easy to explain without guesswork. I focused on clear rule-based checks, fair comparisons across different number formats and units, and reliable data fetching that handles large projects and temporary API slowdowns gracefully.',
     implementation:
-      'Runs on Atlassian Forge (`nodejs22.x`) in strictly read-only mode with least-privilege scopes (`read:jira-work`, `read:page:confluence`, `read:content-details:confluence`, `read:space:confluence`). Queries Confluence REST API v2 and Jira enhanced JQL search with pagination and deduplication, runs deterministic constraint extraction and weighted concept matching, and delivers reconciled findings across Overview, Intelligence, Requirements, Traceability, Change Impact, Governance, Reports, and Settings workspaces — plus the Rovo Auditor and MCP action.',
+      'CONCORD runs strictly in read-only mode, so it reviews live project data without ever changing a team\'s Jira issues or Confluence pages. It gathers selected specifications and matching tasks, checks them for contradictions, missing work, and unclear items, and presents everything in one unified workspace alongside the Rovo Auditor and MCP integration.',
     highlight: 'Atlassian Codegeist 2026',
     status: 'completed',
     category: 'Atlassian Forge · Rovo',
