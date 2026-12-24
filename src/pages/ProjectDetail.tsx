@@ -34,7 +34,7 @@ export default function ProjectDetail({ theme, setTheme }: { theme: string; setT
   return (
     <>
       <Navbar theme={theme} setTheme={setTheme} />
-      <main style={{ background: 'var(--color-bg)', minHeight: '100vh', paddingTop: '7rem' }}>
+      <main style={{ position: 'relative', zIndex: 1, background: 'transparent', minHeight: '100vh', paddingTop: '7rem' }}>
         <div className="container-main" style={{ paddingBottom: '6rem' }}>
           {/* Breadcrumb */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '2.5rem' }}>

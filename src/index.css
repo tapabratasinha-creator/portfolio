@@ -2,15 +2,17 @@
 
 @layer base {
   :root {
-    /* Dark theme (default) */
-    --color-bg: #080E19;
-    --color-surface: #111D2D;
-    --color-surface-2: #162236;
+    /* Dark theme (default) — matches reference slate-blue contour artwork */
+    --color-bg: #275C88;
+    --color-surface: rgba(17, 46, 72, 0.82);
+    --color-surface-2: rgba(12, 35, 56, 0.88);
     --color-text: #F4F7FA;
-    --color-text-muted: #94A3B8;
+    --color-text-muted: #D2E0EC;
     --color-teal: #43D9D0;
-    --color-blue: #6C8CFF;
-    --color-border: rgba(148,163,184,0.12);
+    --color-blue: #93B4FF;
+    --color-border: rgba(244, 247, 250, 0.16);
+    --color-contour-line: rgba(236, 200, 196, 0.52);
+    --color-contour-blob: rgba(226, 174, 168, 0.88);
   }
 
   [data-theme="light"] {
@@ -22,6 +24,8 @@
     --color-teal: #0CA5A0;
     --color-blue: #3D5FD9;
     --color-border: rgba(10,22,40,0.1);
+    --color-contour-line: rgba(39, 92, 136, 0.18);
+    --color-contour-blob: rgba(226, 174, 168, 0.42);
   }
 
   * {
@@ -83,6 +87,8 @@
   }
   .card-base {
     background: var(--color-surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--color-border);
     border-radius: 18px;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;

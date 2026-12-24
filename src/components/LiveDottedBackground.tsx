@@ -71,7 +71,7 @@ export default function LiveDottedBackground() {
       waveTime += 0.015
 
       const isDark = document.documentElement.getAttribute('data-theme') !== 'light'
-      const baseDotColor = isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(15, 23, 42, 0.06)'
+      const baseDotColor = isDark ? 'rgba(226, 232, 240, 0.11)' : 'rgba(15, 23, 42, 0.06)'
       const tealColor = isDark ? 'rgba(67, 217, 208, ' : 'rgba(12, 165, 160, '
       const blueColor = isDark ? 'rgba(108, 140, 255, ' : 'rgba(61, 95, 217, '
 
@@ -159,8 +159,7 @@ export default function LiveDottedBackground() {
   }, [])
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
       aria-hidden="true"
       style={{
         position: 'fixed',
@@ -169,7 +168,84 @@ export default function LiveDottedBackground() {
         height: '100vh',
         pointerEvents: 'none',
         zIndex: 0,
+        overflow: 'hidden',
       }}
-    />
+    >
+      {/* Organic contour lines & blush accent shapes (matches reference artwork without any text) */}
+      <svg
+        viewBox="0 0 1192 670"
+        preserveAspectRatio="xMidYMid slice"
+        className="contour-bg-svg"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          display: 'block',
+        }}
+      >
+        <defs>
+          <filter id="bg-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0.035" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+
+        {/* Base subtle texture */}
+        <rect width="1192" height="670" fill="var(--color-bg)" />
+
+        {/* Flowing organic contour lines */}
+        <g
+          fill="none"
+          stroke="var(--color-contour-line)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {/* Left-top sweeping curve down through center */}
+          <path d="M -10 55 C 55 155, 195 165, 340 205 C 465 240, 525 320, 565 405 C 600 480, 575 595, 705 680" />
+          {/* Top-center vertical organic wave */}
+          <path d="M 555 -10 C 540 55, 625 90, 660 155 C 705 235, 670 370, 715 475 C 755 570, 835 615, 925 680" />
+          {/* Top-right sweeping curve */}
+          <path d="M 1005 -10 C 1030 110, 1080 220, 1205 255" />
+          {/* Far-right small inner loop */}
+          <path d="M 1205 150 C 1140 135, 1130 180, 1205 205" />
+          {/* Upper-left oval pill loop */}
+          <path d="M 270 118 C 305 104, 410 120, 428 150 C 438 168, 410 176, 365 165 C 315 152, 248 130, 270 118 Z" />
+          {/* Mid-left curve sweeping down to bottom */}
+          <path d="M -10 245 C 65 290, 50 385, 120 445 C 185 500, 315 495, 355 555 C 385 600, 365 645, 355 680" />
+          {/* Bottom-left curved ribbon */}
+          <path d="M -10 495 C 45 545, 120 570, 130 620 C 138 655, 110 672, 102 685" />
+          {/* Bottom-left small vertical arch */}
+          <path d="M 290 680 C 292 645, 294 615, 310 615 C 326 615, 326 648, 322 680" />
+        </g>
+
+        {/* Soft muted blush/coral organic bean shapes */}
+        <g fill="var(--color-contour-blob)">
+          {/* Left bean accent */}
+          <path d="M 35 198 C 52 188, 78 205, 98 242 C 118 278, 125 322, 104 336 C 82 350, 58 318, 42 282 C 25 245, 18 208, 35 198 Z" />
+          {/* Lower-right bean accent */}
+          <path d="M 792 504 C 810 496, 840 520, 862 550 C 884 578, 882 602, 858 598 C 832 594, 804 568, 788 538 C 776 516, 778 510, 792 504 Z" />
+        </g>
+
+        {/* Subtle grain overlay */}
+        <rect width="1192" height="670" filter="url(#bg-grain)" />
+      </svg>
+
+      {/* Existing live interactive dotted pattern layered on top */}
+      <canvas
+        ref={canvasRef}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          display: 'block',
+        }}
+      />
+    </div>
   )
 }

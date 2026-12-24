@@ -4,7 +4,10 @@ import { GithubIcon, LinkedinIcon } from './Icons'
 export default function Footer() {
   return (
     <footer style={{
+      position: 'relative',
+      zIndex: 1,
       background: 'var(--color-surface)',
+      backdropFilter: 'blur(12px)',
       borderTop: '1px solid var(--color-border)',
       padding: '3rem 0',
     }}>

@@ -26,7 +26,7 @@ const achievements = [
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="section-spacing" style={{ background: 'var(--color-bg)' }}>
+    <section id="achievements" className="section-spacing" style={{ background: 'transparent' }}>
       <div className="container-main">
         <div style={{ marginBottom: '3.5rem' }}>
           <div className="section-label">06 — Achievements</div>

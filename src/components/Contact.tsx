@@ -33,7 +33,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section-spacing" style={{ background: 'var(--color-bg)' }}>
+    <section id="contact" className="section-spacing" style={{ background: 'transparent' }}>
       <div className="container-main">
         <div style={{ marginBottom: '3.5rem' }}>
           <div className="section-label">08 — Contact</div>

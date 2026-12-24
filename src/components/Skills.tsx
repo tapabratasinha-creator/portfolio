@@ -33,7 +33,7 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-spacing" style={{ background: 'var(--color-bg)' }}>
+    <section id="skills" className="section-spacing" style={{ background: 'transparent' }}>
       <div className="container-main">
         <div style={{ marginBottom: '3.5rem' }}>
           <div className="section-label">04 — Technical Skills</div>

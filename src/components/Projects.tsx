@@ -10,7 +10,7 @@ export default function Projects() {
   const project = projects.find(p => p.id === selected)
 
   return (
-    <section id="projects" className="section-spacing" style={{ background: 'var(--color-surface)' }}>
+    <section id="projects" className="section-spacing" style={{ background: 'transparent' }}>
       <div className="container-main">
         <div style={{ marginBottom: '3.5rem' }}>
           <div className="section-label">03 — Featured Projects</div>

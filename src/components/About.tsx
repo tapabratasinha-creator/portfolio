@@ -9,7 +9,7 @@ const interests = [
 
 export default function About() {
   return (
-    <section id="about" className="section-spacing" style={{ background: 'var(--color-bg)' }}>
+    <section id="about" className="section-spacing" style={{ background: 'transparent' }}>
       <div className="container-main">
         <div style={{
           display: 'grid',
