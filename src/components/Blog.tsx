@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BookOpen, Clock, ArrowRight, X, Sparkles, CheckCircle2 } from 'lucide-react'
+import { Clock, ArrowRight, X, Sparkles, CheckCircle2 } from 'lucide-react'
 
 interface BlogPost {
   id: string
@@ -77,13 +77,6 @@ const firstPost: BlogPost = {
     },
   ],
 }
-
-const upcomingTopics = [
-  { id: '1', title: 'Handling Anti-Bot Blocks: Scraping Fallbacks & Gemini Prompt Patterns in SocialProtect', readTime: '6 min read' },
-  { id: '2', title: 'Spatial Clustering & Geohash Indexing for High-Density Crowd Navigation', readTime: '4 min read' },
-  { id: '3', title: 'Understanding IoT Architecture from a Software Engineer’s Perspective', readTime: '5 min read' },
-  { id: '4', title: 'Structured JSON Extraction with Multimodal LLMs: Lessons in Reliability', readTime: '5 min read' },
-]
 
 export default function Blog() {
   const [readingPost, setReadingPost] = useState<BlogPost | null>(null)
@@ -225,65 +218,6 @@ export default function Blog() {
               </div>
             </div>
           </motion.div>
-        </div>
-
-        {/* Upcoming Articles in the Pipeline */}
-        <div>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            marginBottom: '1.25rem',
-          }}>
-            <BookOpen size={16} style={{ color: 'var(--color-text-muted)' }} />
-            <span style={{
-              fontFamily: 'JetBrains Mono',
-              fontSize: '0.75rem',
-              color: 'var(--color-text-muted)',
-              letterSpacing: '0.1em',
-              fontWeight: 600,
-            }}>
-              UPCOMING IN THE PIPELINE
-            </span>
-          </div>
-
-          <div style={{
-            background: 'var(--color-surface)',
-            border: '1px solid var(--color-border)',
-            borderRadius: '16px',
-            overflow: 'hidden',
-          }}>
-            {upcomingTopics.map((item, i) => (
-              <div
-                key={item.id}
-                style={{
-                  padding: '1.15rem 1.75rem',
-                  borderBottom: i < upcomingTopics.length - 1 ? '1px solid var(--color-border)' : 'none',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '1rem',
-                  transition: 'background 0.2s',
-                  cursor: 'default',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-surface-2)')}
-                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.7rem', color: 'var(--color-teal)', minWidth: '24px' }}>
-                    0{i + 2}
-                  </span>
-                  <span style={{ fontSize: '0.92rem', color: 'var(--color-text)', lineHeight: 1.5 }}>
-                    {item.title}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-text-muted)', flexShrink: 0 }}>
-                  <Clock size={12} />
-                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.68rem' }}>{item.readTime} · in draft</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 

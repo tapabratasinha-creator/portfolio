@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { ArrowDown, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, CodeforcesIcon } from './Icons'
 
-const taglines = ['Product-minded engineer', 'Project-driven learner', 'Technology enthusiast']
 
 export default function Hero() {
   return (
@@ -139,31 +138,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* ── Area 4: Taglines ── */}
-          <div className="hero-taglines-area">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-              {taglines.map((t, i) => (
-                <motion.span
-                  key={t}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                  style={{
-                    fontFamily: 'JetBrains Mono',
-                    fontSize: '0.78rem',
-                    padding: '0.35rem 0.9rem',
-                    borderRadius: '7px',
-                    background: i === 0 ? 'rgba(67,217,208,0.1)' : 'var(--color-surface)',
-                    color: i === 0 ? 'var(--color-teal)' : 'var(--color-text-muted)',
-                    border: `1px solid ${i === 0 ? 'rgba(67,217,208,0.3)' : 'var(--color-border)'}`,
-                    backdropFilter: 'blur(8px)',
-                  }}
-                >
-                  {t}
-                </motion.span>
-              ))}
-            </div>
-          </div>
+          
 
           {/* ── Area 5: Action Buttons ── */}
           <div className="hero-buttons-area">
