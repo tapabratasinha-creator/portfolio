@@ -25,11 +25,31 @@ export default function Contact() {
     e.preventDefault()
     if (!form.name || !form.email || !form.message) return
     setStatus('sending')
-    // Simulate send (replace with real email service like EmailJS or Formspree)
-    setTimeout(() => {
-      setStatus('success')
-      setForm({ name: '', email: '', message: '' })
-    }, 1200)
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '20a155eb-0e02-4a68-bd9d-3b5b09e70d2f',
+          subject: `New Portfolio Message from ${form.name}`,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      })
+      const data = await response.json()
+      if (data.success) {
+        setStatus('success')
+        setForm({ name: '', email: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -208,6 +228,11 @@ export default function Contact() {
                     onBlur={e => (e.target.style.borderColor = 'var(--color-border)')}
                   />
                 </div>
+                {status === 'error' && (
+                  <p style={{ color: '#F87171', fontSize: '0.85rem', margin: 0 }}>
+                    Something went wrong sending your message. Please try again or email tapabratasinha20@gmail.com directly.
+                  </p>
+                )}
                 <button
                   type="submit"
                   className="btn-primary"
