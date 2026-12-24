@@ -18,6 +18,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'concord',
+    title: 'CONCORD',
+    tagline: 'Bridging the gap between Confluence requirements and Jira development work',
+    description:
+      'Built for Atlassian Codegeist 2026, CONCORD tackles a common engineering problem: the gap between what teams document as requirements and what actually gets tracked as development work. It connects Confluence specifications with Jira issues to identify conflicting requirements, missing task coverage, and potential specification drift.',
+    problem:
+      'Teams frequently fall out of sync between what is documented in Confluence specifications and what actually gets tracked in Jira issues. Relying on manual cross-checking makes it easy to miss conflicting numeric constraints, overlooked requirements, and silent specification drift before release.',
+    solution:
+      'Built for Atlassian Codegeist 2026, CONCORD connects Confluence specifications with Jira issues to surface evidence-backed findings on contradictions, missing task coverage, and potential specification drift. The goal is to help developers catch inconsistencies earlier, reduce overlooked requirements, and build with greater confidence that their work aligns with the original specifications.',
+    contribution:
+      'Designed and built the read-only Atlassian Forge application end-to-end: a Confluence macro, Jira global and project pages, a Rovo-powered Auditor agent (`CONCORD Auditor`), an Atlassian MCP integration exposing `analyze-spec-drift`, a deterministic detection engine with unit normalization and inequality comparison, and an 8-workspace UI built with `@forge/react`.',
+    tech: ['Atlassian Forge', 'Node.js', 'React', 'Confluence API', 'Jira API', 'Rovo Agent', 'Atlassian MCP'],
+    challenges:
+      'Making drift detection explainable and trustworthy without hallucinated findings required building a deterministic rule-based engine rather than relying on opaque LLM guesses. Handling numeric constraints across different units, discrete inequality bounds, API cursor/token pagination, and transient rate limits (`429`/`5xx`) with bounded retries were key engineering challenges.',
+    implementation:
+      'Runs on Atlassian Forge (`nodejs22.x`) in strictly read-only mode with least-privilege scopes (`read:jira-work`, `read:page:confluence`, `read:content-details:confluence`, `read:space:confluence`). Queries Confluence REST API v2 and Jira enhanced JQL search with pagination and deduplication, runs deterministic constraint extraction and weighted concept matching, and delivers reconciled findings across Overview, Intelligence, Requirements, Traceability, Change Impact, Governance, Reports, and Settings workspaces — plus the Rovo Auditor and MCP action.',
+    highlight: 'Atlassian Codegeist 2026',
+    status: 'completed',
+    category: 'Atlassian Forge · Rovo',
+  },
+  {
     id: 'socialprotect',
     title: 'SocialProtect',
     tagline: 'AI-assisted scam intelligence & digital safety platform',
