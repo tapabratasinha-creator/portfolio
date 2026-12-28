@@ -1,4 +1,4 @@
-import { Mail, ExternalLink } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './Icons'
 
 export default function Footer() {
@@ -32,7 +32,6 @@ export default function Footer() {
             {[
               { icon: <GithubIcon size={18} />, href: 'https://github.com/tapabratasinha-creator', label: 'GitHub' },
               { icon: <LinkedinIcon size={18} />, href: 'https://linkedin.com/in/tapabrata-sinha', label: 'LinkedIn' },
-              { icon: <ExternalLink size={18} />, href: 'https://codeforces.com/profile/tapabratasinha20', label: 'Codeforces' },
               { icon: <Mail size={18} />, href: 'mailto:tapabratasinha20@gmail.com', label: 'Email' },
             ].map(s => (
               <a

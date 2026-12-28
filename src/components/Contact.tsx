@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { Mail, Copy, Check, Send, ExternalLink } from 'lucide-react'
+import { Mail, Copy, Check, Send } from 'lucide-react'
 import { LinkedinIcon, GithubIcon } from './Icons'
 
 const socials = [
   { icon: <LinkedinIcon size={18} />, label: 'LinkedIn', href: 'https://linkedin.com/in/tapabrata-sinha', handle: 'linkedin.com/in/tapabrata-sinha' },
   { icon: <GithubIcon size={18} />, label: 'GitHub', href: 'https://github.com/tapabratasinha-creator', handle: 'github.com/tapabratasinha-creator' },
-  { icon: <ExternalLink size={18} />, label: 'Codeforces', href: 'https://codeforces.com/profile/tapabratasinha20', handle: 'codeforces.com/profile/tapabratasinha20' },
 ]
 
 type FormState = 'idle' | 'sending' | 'success' | 'error'

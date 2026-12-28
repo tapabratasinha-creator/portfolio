@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon, CodeforcesIcon } from './Icons'
+import { GithubIcon, LinkedinIcon } from './Icons'
 
 
 export default function Hero() {
@@ -29,7 +29,7 @@ export default function Hero() {
         zIndex: 1,
       }} />
 
-      <div className="container-main" style={{ position: 'relative', zIndex: 2, paddingTop: '7rem', paddingBottom: '5rem' }}>
+      <div className="container-main hero-container" style={{ position: 'relative', zIndex: 2, paddingTop: '7rem', paddingBottom: '5rem' }}>
         <div className="hero-grid">
           {/* ── Area 1: Section Label ── */}
           <div className="hero-label-area">
@@ -169,7 +169,6 @@ export default function Hero() {
               {[
                 { icon: <GithubIcon size={18} />, href: 'https://github.com/tapabratasinha-creator', label: 'GitHub' },
                 { icon: <LinkedinIcon size={18} />, href: 'https://linkedin.com/in/tapabrata-sinha', label: 'LinkedIn' },
-                { icon: <CodeforcesIcon size={18} />, href: 'https://codeforces.com/profile/tapabratasinha20', label: 'Codeforces' },
                 { icon: <Mail size={18} />, href: 'mailto:tapabratasinha20@gmail.com', label: 'Email' },
               ].map(s => (
                 <a
@@ -275,6 +274,13 @@ export default function Hero() {
 
         /* Mobile layout: Photo beside the name, fitting full face, no top placement */
         @media (max-width: 860px) {
+          section#hero {
+            align-items: flex-start !important;
+          }
+          .hero-container {
+            padding-top: 4.75rem !important;
+            padding-bottom: 3.5rem !important;
+          }
           .hero-grid {
             grid-template-columns: 1fr auto !important;
             grid-template-areas:
